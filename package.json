@@ -5,6 +5,6 @@
   "type": "module",
   "license": "MIT",
   "bin": { "mbp-validar": "validar.mjs" },
-  "scripts": { "test": "node --test tests/" },
+  "scripts": { "test": "node --test \"tests/*.test.mjs\"" },
   "engines": { "node": ">=20" }
 }
