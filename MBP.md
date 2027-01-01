@@ -98,6 +98,7 @@ Cada módulo:
 | `guia` | `{paraQue, cuidados, texto, completo}`; `completo` só vale com link https |
 | `passos` | até 10 primeiros passos: `{id, titulo, texto, conclui, botao, pergunta}`, com `conclui` em `credenciais`, `ligado`, `testado`, `manual` ou `opcao:<chave>` |
 | `pagina` | `{rotulo, porta, caminho}`: a página própria (seção 5). `porta` **tem de** ser um inteiro de 1024 a 65535 |
+| `avisos` | `true` = o módulo pode avisar com a página fechada (seção 5, "Avisos"). Só vale com `pagina`; qualquer outro valor é o mesmo que não ter o campo |
 | `repo`, `commit` | só no produto de módulos, no lugar de `pasta`: a URL git do repositório de um módulo e, se quiser fixar, o commit de 40 caracteres |
 
 Tudo o que é texto da ficha é tratado como texto puro: o repositório é de fora, e o app nunca o mostra como HTML.
@@ -157,6 +158,22 @@ Com `pagina`, o instalador sobe um serviço web **só em `127.0.0.1:<porta>`**. 
 - A página segue o tema do app por `prefers-color-scheme`: claro como padrão, escuro em `@media (prefers-color-scheme: dark)`.
 - A página não fala com o app, exceto por `window.open("/__meu-bot/acao?acao=…")` na própria origem. As ações são uma lista fechada: `chat` (preenche a caixa; quem envia é a pessoa), `planilha`, `pasta`, `audio` e `aba`.
 - Duas páginas na mesma máquina não usam a mesma porta: o importar recusa a segunda.
+
+### Avisos (opcional)
+
+Com `"avisos": true`, o módulo **pode** avisar a pessoa com a página fechada. O serviço da página responde `GET /__meu-bot/avisos`, que chega com `Authorization: Bearer <token da página>`:
+
+```json
+{ "avisos": [{ "id": "prazo-2027-01-09", "texto": "Uma tarefa vence amanhã" }] }
+```
+
+- A lista é **o que está valendo agora**, o mais importante primeiro. Sem nada a avisar, `{ "avisos": [] }`.
+- O `id` **tem de** começar por letra ou número e ter até 80 caracteres entre letras, números e `. _ : -`. Ele **tem de** ser o mesmo enquanto o aviso for o mesmo: é por ele que o app não repete.
+- O `texto` é texto puro, de até 120 caracteres; o que passa é cortado. O app olha só os três primeiros avisos.
+- O serviço **tem de** recusar o pedido sem o token, e responder em até 10 s, com até 16 KB e sem redirecionar.
+- O `texto` **não deveria** levar dado pessoal: a notificação aparece também com a tela bloqueada.
+
+Quem decide é a pessoa: a prévia diz que o módulo pode avisar, e nada acontece até ela marcar "Avisar neste computador" na ficha. Aí o app pergunta de tempos em tempos (hoje, a cada 15 minutos, com a janela da máquina aberta) e mostra um ponto na linha do módulo e uma notificação sem som, uma vez por aviso. O app não religa um serviço parado para perguntar. App que não conhece o campo o ignora.
 
 As regras de segurança da página estão na seção 8.
 

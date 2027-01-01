@@ -22,6 +22,7 @@ Cada frase que o `validar.mjs` escreve, com a causa e o conserto. `✗` é erro:
 | `pagina sem rotulo` | falta o nome da aba | ponha o `rotulo` (até 30 caracteres) |
 | `pagina.porta precisa ser um inteiro entre 1024 e 65535` | a porta é um texto (`"8890"`), é baixa (80) ou não existe | um número, sem aspas, de 1024 a 65535 |
 | `pagina.caminho precisa começar com /` | o caminho tem `..`, `//`, `?` ou não começa com `/` | `"/"`, ou `"/painel"`: só letras, números e `. _ ~ / -` |
+| `avisos ignorado pelo app` | `avisos` não é `true`/`false`, ou o módulo não tem `pagina` | `"avisos": true`, num módulo com `pagina` cujo serviço responde `GET /__meu-bot/avisos` |
 | `requer precisa ser uma lista de até 10 ids de módulo` | `requer` é um texto, ou tem mais de 10 | `"requer": ["outro-modulo"]` |
 | `requer tem um id inválido` | um item de `requer` não é um `id` de módulo | use o `id` do outro módulo, como está na ficha dele |
 | `o módulo não pode requerer a si mesmo` | o `id` do próprio módulo está em `requer` | tire-o da lista |

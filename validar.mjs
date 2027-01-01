@@ -92,6 +92,8 @@ export function conferirModulos(raw) {
     if (str(m.rotulo, 80) === "") avisos.push(`${onde}: sem rotulo, a ficha mostra o id`);
     if (str(m.descricao, 600) === "") avisos.push(`${onde}: sem descricao, o cartão fica sem texto`);
     for (const [campo, max] of [["rotulo", 80], ["descricao", 600], ["categoria", 40]]) if (typeof m[campo] === "string" && m[campo].trim().length > max) avisos.push(`${onde}: ${campo} passa de ${max} caracteres e é cortado`);
+    if (m.avisos !== undefined && typeof m.avisos !== "boolean") avisos.push(`${onde}: avisos ignorado pelo app (só true liga)`);
+    else if (m.avisos === true && pagina === null) avisos.push(`${onde}: avisos ignorado pelo app (precisa de pagina: quem responde é o serviço dela)`);
     modulos.push({ id, versao: str(m.versao, 20), pasta, instalar, desinstalar, testar, pagina });
   }
   if (modulos.length === 0 && repos.length === 0) return fim("modulos.json: nenhum módulo");
