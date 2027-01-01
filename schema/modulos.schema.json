@@ -54,6 +54,7 @@
           }
         },
         "guia": { "type": "object", "properties": { "completo": { "type": "string", "pattern": "^https://" } } },
+        "avisos": { "type": "boolean", "description": "O módulo pode avisar com a página fechada (GET /__meu-bot/avisos); só vale com pagina." },
         "pagina": {
           "type": ["object", "null"],
           "required": ["rotulo", "porta"],

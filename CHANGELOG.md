@@ -12,3 +12,8 @@
 - `GUIA.md` (seu primeiro módulo) e `ERROS.md` (cada frase do validador, com a causa e o conserto).
 - O exemplo saiu de `tests/exemplo` para `exemplo/`.
 - Nenhum módulo válido deixou de valer.
+
+## 1.2.0, ainda MBP 1
+
+- Campo opcional `avisos`: o módulo com página pode avisar com ela fechada, respondendo `GET /__meu-bot/avisos`. Só avisa quem a pessoa deixou, na ficha.
+- Nenhum módulo válido deixou de valer, e app que não conhece o campo o ignora.

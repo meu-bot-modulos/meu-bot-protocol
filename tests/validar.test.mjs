@@ -71,6 +71,14 @@ test("o que o app aceita e joga fora vira aviso, e o repositório continua no MB
   assert.match(validar(repo((j) => ({ produto: j.produto, modulos: j.modulos }))).avisos.join("\n"), /sem o campo "mbp": 1/);
 });
 
+test("avisos: opcional; fora do formato, ou sem página, o app ignora e o validador diz", () => {
+  const PAGINA = { rotulo: "Exemplo", porta: 8890 }, avisa = (patch) => { const r = validar(repo(modulo(patch))); return [r.erros.length, r.avisos.filter((x) => x.includes("avisos ignorado pelo app")).length]; };
+  assert.deepEqual(avisa({ avisos: true, pagina: PAGINA }), [0, 0]);
+  assert.deepEqual(avisa({ avisos: false, pagina: null }), [0, 0]);
+  assert.deepEqual(avisa({ avisos: "sim", pagina: PAGINA }), [0, 1]);
+  assert.deepEqual(avisa({ avisos: true, pagina: null }), [0, 1]);
+});
+
 test("um módulo só entra pelo link; vários, ou o que aponta para outros repositórios, é produto", () => {
   const dois = (j) => ({ ...j, modulos: [j.modulos[0], { ...j.modulos[0], id: "outro" }] });
   assert.equal(validar(repo(dois)).tipo, "produto");
