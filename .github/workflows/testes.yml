@@ -18,4 +18,5 @@ jobs:
         with:
           node-version: 22
       - run: npm test
-      - run: node validar.mjs tests/exemplo
+      - run: node validar.mjs exemplo
+      - run: node ciclo.mjs exemplo

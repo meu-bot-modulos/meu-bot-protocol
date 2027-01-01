@@ -3,12 +3,18 @@
 #   jobs:
 #     mbp:
 #       uses: meu-bot-modulos/meu-bot-protocol/.github/workflows/validar.yml@v1
+#       with: { ciclo: true }     (opcional: roda também os scripts do módulo, pelo ciclo.mjs)
 #
 # O módulo e o protocolo são baixados lado a lado: nada do protocolo entra na contagem de arquivos do módulo.
 name: Validar no MBP
 
 on:
   workflow_call:
+    inputs:
+      ciclo:
+        description: Roda também a prova do ciclo (ciclo.mjs), que executa os scripts do módulo
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -30,3 +36,5 @@ jobs:
         with:
           node-version: 22
       - run: node mbp/validar.mjs modulo
+      - if: inputs.ciclo
+        run: node mbp/ciclo.mjs modulo

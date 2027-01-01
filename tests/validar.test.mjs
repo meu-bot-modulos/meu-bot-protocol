@@ -8,7 +8,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { MBP, PADROES, conferirModulos, conferirRecurso, validar } from "../validar.mjs";
 
-const aqui = dirname(fileURLToPath(import.meta.url)), EXEMPLO = join(aqui, "exemplo");
+const aqui = dirname(fileURLToPath(import.meta.url)), EXEMPLO = join(aqui, "..", "exemplo");
 const raiz = mkdtempSync(join(tmpdir(), "mbp-"));
 test.after(() => rmSync(raiz, { recursive: true, force: true }));
 let n = 0;
