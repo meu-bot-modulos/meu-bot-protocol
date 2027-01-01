@@ -24,22 +24,23 @@ node meu-bot-protocol/validar.mjs caminho/do/seu-modulo
 
 ## No CI do seu módulo
 
+Um arquivo, `.github/workflows/mbp.yml`:
+
 ```yaml
 name: MBP
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   mbp:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/checkout@v5
-        with: { repository: meu-bot-modulos/meu-bot-protocol, path: .mbp }
-      - uses: actions/setup-node@v5
-        with: { node-version: 22 }
-      - run: node .mbp/validar.mjs .
+    uses: meu-bot-modulos/meu-bot-protocol/.github/workflows/validar.yml@v1
 ```
+
+`@v1` acompanha as correções do validador do MBP 1. O módulo fora do protocolo fica vermelho no próprio repositório, com a frase do que falta.
 
 ## O selo
 
@@ -47,6 +48,12 @@ Módulo que passa no validador pode dizer isso no README:
 
 ```markdown
 [![MBP 1](https://img.shields.io/badge/MBP-1-2f6feb)](https://github.com/meu-bot-modulos/meu-bot-protocol)
+```
+
+E no `modulos.json`, a versão do protocolo que ele segue (opcional; sem o campo vale 1):
+
+```json
+{ "mbp": 1, "produto": "meu-bot-exemplo", "modulos": [ … ] }
 ```
 
 ## De onde vêm as regras

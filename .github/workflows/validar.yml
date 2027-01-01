@@ -1,0 +1,32 @@
+# O validador do MBP, para o CI de qualquer módulo chamar em uma linha:
+#
+#   jobs:
+#     mbp:
+#       uses: meu-bot-modulos/meu-bot-protocol/.github/workflows/validar.yml@v1
+#
+# O módulo e o protocolo são baixados lado a lado: nada do protocolo entra na contagem de arquivos do módulo.
+name: Validar no MBP
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  validar:
+    name: MBP 1
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          path: modulo
+      - uses: actions/checkout@v5
+        with:
+          repository: meu-bot-modulos/meu-bot-protocol
+          ref: v1
+          path: mbp
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node mbp/validar.mjs modulo
