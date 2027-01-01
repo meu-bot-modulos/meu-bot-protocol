@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/meu-bot-modulos/meu-bot-protocol/main/schema/modulos.schema.json",
+  "title": "modulos.json (MBP 1)",
+  "description": "O manifesto de um repositório de módulo do meu-bot. O esquema ajuda o editor; quem decide é o validar.mjs, que também confere os arquivos da pasta.",
+  "type": "object",
+  "required": ["produto", "modulos"],
+  "properties": {
+    "mbp": { "const": 1, "description": "A versão do protocolo que o repositório segue. Sem o campo vale 1." },
+    "produto": { "type": "string", "pattern": "^meu-bot-[a-z0-9-]{1,30}$", "description": "O add-on na licença: quem libera os módulos do repositório." },
+    "modulos": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "oneOf": [{ "$ref": "#/$defs/modulo" }, { "$ref": "#/$defs/referencia" }] }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,40}$" },
+    "script": { "type": "string", "pattern": "^[A-Za-z0-9_.-]{1,60}\\.sh$" },
+    "modulo": {
+      "type": "object",
+      "required": ["id", "versao"],
+      "not": { "required": ["repo"] },
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "versao": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "rotulo": { "type": "string", "maxLength": 80 },
+        "descricao": { "type": "string", "maxLength": 600 },
+        "categoria": { "type": "string", "maxLength": 40 },
+        "pasta": { "type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,60}$", "description": "A pasta do módulo no repositório. Sem o campo, o id." },
+        "instalar": { "$ref": "#/$defs/script", "description": "Sem o campo, instalar.sh." },
+        "desinstalar": { "$ref": "#/$defs/script", "description": "Sem o campo, desinstalar.sh." },
+        "testar": { "$ref": "#/$defs/script", "description": "Opcional: liga o botão \"Testar conexão\" da ficha." },
+        "gateways": { "type": "array", "items": { "enum": ["openclaw", "hermes"] } },
+        "requer": { "type": "array", "maxItems": 10, "items": { "$ref": "#/$defs/id" } },
+        "credenciais": {
+          "type": "array",
+          "items": { "type": "object", "required": ["chave"], "properties": { "chave": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{1,63}$" } } }
+        },
+        "opcoes": {
+          "type": "array",
+          "items": { "type": "object", "required": ["chave"], "properties": { "chave": { "type": "string", "pattern": "^[a-zA-Z][A-Za-z0-9_]{0,40}$" } } }
+        },
+        "passos": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "required": ["id", "conclui"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,40}$" },
+              "conclui": { "type": "string", "pattern": "^(credenciais|ligado|testado|manual|opcao:[a-zA-Z][A-Za-z0-9_]{0,40})$" }
+            }
+          }
+        },
+        "guia": { "type": "object", "properties": { "completo": { "type": "string", "pattern": "^https://" } } },
+        "pagina": {
+          "type": ["object", "null"],
+          "required": ["rotulo", "porta"],
+          "properties": {
+            "rotulo": { "type": "string", "minLength": 1, "maxLength": 30 },
+            "porta": { "type": "integer", "minimum": 1024, "maximum": 65535 },
+            "caminho": { "type": "string", "pattern": "^/[A-Za-z0-9._~/-]{0,200}$" }
+          }
+        }
+      }
+    },
+    "referencia": {
+      "type": "object",
+      "description": "Repositório de produto: a linha que aponta o repositório de outro módulo.",
+      "required": ["repo"],
+      "not": { "required": ["pasta"] },
+      "properties": {
+        "repo": { "type": "string", "description": "URL git: https://, ssh:// ou git@host:caminho." },
+        "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "id": { "$ref": "#/$defs/id" }
+      }
+    }
+  }
+}

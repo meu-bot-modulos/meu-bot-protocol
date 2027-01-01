@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/meu-bot-modulos/meu-bot-protocol/main/schema/recurso.schema.json",
+  "title": "recurso.json (MBP 1)",
+  "description": "O manifesto do recurso: o código da janela que um repositório de módulo leva, na pasta codigo/.",
+  "type": "object",
+  "required": ["id", "api", "rotulo", "descricao", "versao"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,30}$" },
+    "api": { "type": "integer", "minimum": 1, "description": "A versão do contrato do recurso. Quais existem é o meu-bot que diz." },
+    "rotulo": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "descricao": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "versao": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "adicional": {
+      "type": "object",
+      "description": "Pede api a partir de 2. O add-on tem de estar na tabela do meu-bot.",
+      "required": ["addon", "icone", "area", "genero", "falta", "ligado", "desligado", "venda"],
+      "properties": {
+        "addon": { "type": "string", "pattern": "^meu-bot-[a-z0-9-]{1,30}$" },
+        "icone": { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,40}$" },
+        "area": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "genero": { "enum": ["o", "a"] },
+        "falta": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "ligado": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "desligado": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "venda": { "type": "string", "minLength": 1, "maxLength": 300 }
+      }
+    }
+  }
+}

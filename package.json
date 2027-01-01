@@ -1,0 +1,10 @@
+{
+  "name": "meu-bot-protocol",
+  "version": "1.0.0",
+  "description": "MBP: o protocolo dos módulos do meu-bot, com a especificação e o validador",
+  "type": "module",
+  "license": "MIT",
+  "bin": { "mbp-validar": "validar.mjs" },
+  "scripts": { "test": "node --test tests/" },
+  "engines": { "node": ">=20" }
+}

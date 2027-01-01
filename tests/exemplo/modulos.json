@@ -1,0 +1,17 @@
+{
+  "mbp": 1,
+  "produto": "meu-bot-exemplo",
+  "modulos": [
+    {
+      "id": "exemplo",
+      "rotulo": "Exemplo",
+      "descricao": "O menor módulo que segue o MBP: liga e desliga, e grava uma marca na máquina.",
+      "versao": "0.1.0",
+      "pasta": "modulo",
+      "categoria": "Exemplo",
+      "testar": "testar.sh",
+      "opcoes": [{ "chave": "saudacao", "rotulo": "Saudação", "tipo": "texto", "padrao": "olá", "ajuda": "O que o teste escreve." }],
+      "passos": [{ "id": "ligar", "titulo": "Ligue o módulo", "texto": "Instalar já liga.", "conclui": "ligado" }]
+    }
+  ]
+}
